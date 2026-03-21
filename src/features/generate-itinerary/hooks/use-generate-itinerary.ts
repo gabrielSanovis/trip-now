@@ -17,6 +17,7 @@ const ERROR_MESSAGES: Record<number, string> = {
   429: 'Você atingiu o limite de requisições. Aguarde 1 minuto e tente novamente.',
   502: 'O serviço de IA está temporariamente indisponível. Tente novamente em instantes.',
   408: 'A requisição demorou muito. Verifique sua conexão e tente novamente.',
+  401: 'Faça login para gerar um itinerário.',
 };
 
 export const useGenerateItinerary = (): UseGenerateItineraryResult => {

@@ -21,6 +21,7 @@ Aplicativo de geração de itinerários de viagem personalizados com base na geo
 - [Fluxo Principal](#fluxo-principal)
 - [Convenções de Nomenclatura](#convenções-de-nomenclatura)
 - [Variáveis de Ambiente](#variáveis-de-ambiente)
+- [Autenticação](#autenticação)
 
 ---
 
@@ -441,6 +442,27 @@ ENV.REQUEST_TIMEOUT_MS  // Timeout das requisições (padrão: 15 000ms)
 
 Para produção, basta alterar `API_BASE_URL` no `app.json` — nenhum outro arquivo precisa ser modificado.
 
+---
+
+## Autenticação
+
+Fluxo de autenticação simples com **Login** e **Registro**.
+
+### Como funciona
+
+1. O usuário cria conta em **Registro** (`/api/auth/register`) ou faz login (`/api/auth/login`).
+2. O backend retorna `token` + `user`.
+3. O app salva o token com `expo-secure-store` (web usa `localStorage`).
+4. O token é enviado no header `Authorization: Bearer <token>` para rotas protegidas (ex.: `POST /api/itinerary`).
+
+### Logout
+
+O botão **Sair** na Home remove o token do armazenamento e volta para o Auth stack.
+
+### Requisitos
+
+- Backend rodando com autenticação habilitada.
+- `API_BASE_URL` apontando para o backend correto.
 
 ---
 

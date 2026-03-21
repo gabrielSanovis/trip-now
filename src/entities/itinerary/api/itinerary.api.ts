@@ -13,7 +13,10 @@ interface GenerateItineraryPayload {
  * Returns domain models via the transform layer.
  */
 export const itineraryApi = {
-  generate: async (coordinates: Coordinates): Promise<Itinerary> => {
+  generate: async (
+    coordinates: Coordinates,
+    headers?: Record<string, string>,
+  ): Promise<Itinerary> => {
     const payload: GenerateItineraryPayload = {
       lat: coordinates.latitude,
       lng: coordinates.longitude,
@@ -22,6 +25,7 @@ export const itineraryApi = {
     const dto = await apiClient.post<ItineraryDto, GenerateItineraryPayload>(
       '/api/itinerary',
       payload,
+      headers,
     );
 
     return transformItinerary(dto);

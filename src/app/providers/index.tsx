@@ -2,6 +2,7 @@ import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider } from '@shared/theme';
 import { QueryProvider } from './query-provider';
+import { AuthProvider } from './auth-provider';
 
 interface AppProvidersProps {
   children: React.ReactNode;
@@ -15,7 +16,9 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
   return (
     <SafeAreaProvider>
       <ThemeProvider defaultMode="system">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </QueryProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

@@ -5,6 +5,7 @@ import { HomePageView } from './home-page.view';
 import { GenerateItineraryContainer } from '@features/generate-itinerary';
 import { Itinerary } from '@entities/itinerary';
 import { RootStackParamList } from '@app/router';
+import { useAuth } from '@app/providers/auth-provider';
 
 type HomeNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 
@@ -14,6 +15,7 @@ type HomeNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
  */
 export const HomePageContainer: React.FC = () => {
   const navigation = useNavigation<HomeNavigationProp>();
+  const { signOut, user } = useAuth();
 
   const handleItineraryGenerated = useCallback(
     (itinerary: Itinerary) => {
@@ -23,7 +25,7 @@ export const HomePageContainer: React.FC = () => {
   );
 
   return (
-    <HomePageView>
+    <HomePageView userName={user?.name ?? null} onLogout={signOut}>
       <GenerateItineraryContainer onSuccess={handleItineraryGenerated} />
     </HomePageView>
   );

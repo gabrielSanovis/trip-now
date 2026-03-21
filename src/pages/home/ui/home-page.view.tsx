@@ -4,6 +4,7 @@ import {
   StyleSheet,
   ViewStyle,
   StatusBar,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@shared/ui/typography';
@@ -11,9 +12,15 @@ import { useTheme } from '@shared/hooks/use-theme';
 
 interface HomePageViewProps {
   children: React.ReactNode;
+  userName: string | null;
+  onLogout: () => void;
 }
 
-export const HomePageView: React.FC<HomePageViewProps> = ({ children }) => {
+export const HomePageView: React.FC<HomePageViewProps> = ({
+  children,
+  userName,
+  onLogout,
+}) => {
   const { theme } = useTheme();
 
   const safeAreaStyle: ViewStyle = {
@@ -29,6 +36,21 @@ export const HomePageView: React.FC<HomePageViewProps> = ({ children }) => {
       />
 
       <View style={styles.container}>
+        <View style={styles.topRow}>
+          <View>
+            <AppText variant="caption" style={{ color: theme.colors.textSecondary }}>
+              Ola
+            </AppText>
+            <AppText variant="label">
+              {userName ? userName : 'Viajante'}
+            </AppText>
+          </View>
+          <TouchableOpacity onPress={onLogout} activeOpacity={0.7}>
+            <AppText variant="caption" style={{ color: theme.colors.primary }}>
+              Sair
+            </AppText>
+          </TouchableOpacity>
+        </View>
         {/* Hero Section */}
         <View style={[styles.hero, { gap: theme.spacing.sm }]}>
           <AppText variant="caption" style={{ color: theme.colors.primary, letterSpacing: 2 }}>
@@ -63,6 +85,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16, // theme.spacing.md
     justifyContent: 'space-between',
     paddingBottom: 48, // theme.spacing['2xl']
+  },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 4,
   },
   hero: {
     flex: 1,

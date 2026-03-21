@@ -1,6 +1,7 @@
 import { itineraryApi } from '@entities/itinerary';
 import { Itinerary } from '@entities/itinerary';
 import { Coordinates } from '@entities/location';
+import { authStorage } from '@shared/auth';
 
 /**
  * Service layer — orchestrates API calls and coordinates business logic.
@@ -8,6 +9,8 @@ import { Coordinates } from '@entities/location';
  */
 export const generateItineraryService = {
   execute: async (coordinates: Coordinates): Promise<Itinerary> => {
-    return itineraryApi.generate(coordinates);
+    const token = await authStorage.getToken();
+    const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
+    return itineraryApi.generate(coordinates, headers);
   },
 };
