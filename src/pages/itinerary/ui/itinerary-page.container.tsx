@@ -17,5 +17,16 @@ export const ItineraryPageContainer: React.FC = () => {
     navigation.goBack();
   }, [navigation]);
 
-  return <ItineraryPageView itinerary={itinerary} onBack={handleBack} />;
+  const handleLoginRequired = useCallback(() => {
+    navigation.navigate('Login');
+  }, [navigation]);
+
+  return (
+    <ItineraryPageView
+      itinerary={itinerary}
+      onBack={handleBack}
+      onLoginRequired={handleLoginRequired}
+    />
+  );
 };
+

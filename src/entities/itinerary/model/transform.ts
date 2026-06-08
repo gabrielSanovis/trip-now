@@ -9,6 +9,8 @@ interface PlaceDto {
   description: string;
   category: string;
   estimatedVisitTime: string;
+  lat: number;
+  lng: number;
 }
 
 export interface ItineraryDto {
@@ -41,6 +43,8 @@ function transformPlace(dto: PlaceDto): ItineraryPlace {
     description: dto.description,
     category: toPlaceCategory(dto.category),
     estimatedVisitTime: dto.estimatedVisitTime,
+    lat: dto.lat,
+    lng: dto.lng,
   };
 }
 

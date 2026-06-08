@@ -1,5 +1,6 @@
 import { ENV } from '@shared/config/env';
 import { ApiError, ApiResponseDto } from './types';
+import { auth } from '@shared/config/firebase';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -7,6 +8,22 @@ interface RequestOptions<TBody = unknown> {
   method?: HttpMethod;
   body?: TBody;
   headers?: Record<string, string>;
+}
+
+/**
+ * Retrieves the current Firebase ID token, refreshing it if it's close to expiry.
+ * Returns null when no user is authenticated.
+ */
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  const user = auth.currentUser;
+  if (!user) return {};
+  try {
+    // getIdToken(true) forces a refresh when the token is expired (>1h)
+    const token = await user.getIdToken(true);
+    return { Authorization: `Bearer ${token}` };
+  } catch {
+    return {};
+  }
 }
 
 /**
@@ -70,4 +87,23 @@ export const apiClient = {
 
   delete: <TResponseDto>(path: string) =>
     request<TResponseDto>(path, { method: 'DELETE' }),
+
+  // ── Authenticated variants ─────────────────────────────────────────────────
+  // These automatically inject the Firebase ID token into Authorization header.
+
+  authGet: async <TResponseDto>(path: string) => {
+    const authHeaders = await getAuthHeaders();
+    return request<TResponseDto>(path, { method: 'GET', headers: authHeaders });
+  },
+
+  authPost: async <TResponseDto, TBody = unknown>(path: string, body: TBody) => {
+    const authHeaders = await getAuthHeaders();
+    return request<TResponseDto>(path, { method: 'POST', body, headers: authHeaders });
+  },
+
+  authDelete: async <TResponseDto>(path: string) => {
+    const authHeaders = await getAuthHeaders();
+    return request<TResponseDto>(path, { method: 'DELETE', headers: authHeaders });
+  },
 };
+

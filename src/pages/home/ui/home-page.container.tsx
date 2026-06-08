@@ -22,9 +22,30 @@ export const HomePageContainer: React.FC = () => {
     [navigation],
   );
 
+  const handleViewAllItineraries = useCallback(() => {
+    navigation.navigate('SavedItineraries');
+  }, [navigation]);
+
+  const handleItineraryPress = useCallback(
+    (id: string) => {
+      navigation.navigate('SavedItineraryDetails', { id });
+    },
+    [navigation],
+  );
+
+  const handleLogin = useCallback(() => {
+    navigation.navigate('Login');
+  }, [navigation]);
+
   return (
-    <HomePageView>
+    <HomePageView
+      onViewAllItineraries={handleViewAllItineraries}
+      onItineraryPress={handleItineraryPress}
+      onLogin={handleLogin}
+    >
       <GenerateItineraryContainer onSuccess={handleItineraryGenerated} />
     </HomePageView>
   );
 };
+
+

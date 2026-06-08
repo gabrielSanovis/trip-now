@@ -5,13 +5,20 @@ import { Itinerary } from '@entities/itinerary';
 import { ItineraryWidgetContainer } from '@widgets/itinerary-widget';
 import { AppText } from '@shared/ui/typography';
 import { useTheme } from '@shared/hooks/use-theme';
+import { SaveButton } from '@features/save-itinerary/ui/SaveButton';
+import { UserAvatar } from '@features/auth/ui/UserAvatar';
 
 interface ItineraryPageViewProps {
   itinerary: Itinerary;
   onBack: () => void;
+  onLoginRequired: () => void;
 }
 
-export const ItineraryPageView: React.FC<ItineraryPageViewProps> = ({ itinerary, onBack }) => {
+export const ItineraryPageView: React.FC<ItineraryPageViewProps> = ({
+  itinerary,
+  onBack,
+  onLoginRequired,
+}) => {
   const { theme } = useTheme();
 
   const safeAreaStyle: ViewStyle = {
@@ -40,10 +47,14 @@ export const ItineraryPageView: React.FC<ItineraryPageViewProps> = ({ itinerary,
         <AppText variant="label" style={styles.headerTitle}>
           Seu Itinerário
         </AppText>
-        <View style={styles.backButton} />
+        <View style={[styles.backButton, styles.avatarContainer]}>
+          <UserAvatar />
+        </View>
       </View>
 
       <ItineraryWidgetContainer itinerary={itinerary} />
+
+      <SaveButton itinerary={itinerary} onLoginRequired={onLoginRequired} />
     </SafeAreaView>
   );
 };
@@ -51,6 +62,9 @@ export const ItineraryPageView: React.FC<ItineraryPageViewProps> = ({ itinerary,
 const styles = StyleSheet.create({
   backButton: {
     width: 80,
+  },
+  avatarContainer: {
+    alignItems: 'flex-end',
   },
   headerTitle: {
     flex: 1,
@@ -63,3 +77,4 @@ const styles = StyleSheet.create({
     right: 10,
   },
 });
+

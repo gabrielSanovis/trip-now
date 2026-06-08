@@ -18,6 +18,8 @@ export interface ItineraryPlace {
   description: string;
   category: PlaceCategory;
   estimatedVisitTime: string;
+  lat: number;
+  lng: number;
 }
 
 export interface Itinerary {
